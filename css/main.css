@@ -1,0 +1,379 @@
+@charset "UTF-8";
+/* Скидання стандартних стилів */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Основні налаштування сторінки */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: #263746;
+  background-color: #f5f7f9;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Заголовки */
+h1, h2, h3, h4 {
+  line-height: 1.3;
+  color: #172b3a;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+h2 {
+  font-size: clamp(1.6rem, 4vw, 2rem);
+}
+
+/* Посилання */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Зображення */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Кнопки та поля форми */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Контейнер */
+.container {
+  width: min(100% - 32px, 1200px);
+  margin-inline: auto;
+}
+
+/* Виділення тексту */
+::-moz-selection {
+  background-color: #f0b44d;
+  color: #172b3a;
+}
+::selection {
+  background-color: #f0b44d;
+  color: #172b3a;
+}
+
+/* Основний контейнер */
+.container {
+  width: min(100% - 32px, 1200px);
+  margin-inline: auto;
+}
+
+/* Header */
+.header__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+}
+@media (min-width: 768px) {
+  .header__inner {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+.header__nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* Hero */
+.hero {
+  padding: 60px 0;
+}
+.hero__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+.hero__content {
+  width: 100%;
+}
+@media (min-width: 768px) {
+  .hero__inner {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  .hero__content {
+    flex: 1;
+  }
+}
+
+/* Секції */
+section {
+  padding: 50px 0;
+}
+
+/* Сітки карток */
+.monitoring__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 768px) {
+  .monitoring__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1200px) {
+  .monitoring__grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.services__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+@media (min-width: 768px) {
+  .services__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1200px) {
+  .services__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Форма */
+.form__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 768px) {
+  .form__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Footer */
+.footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.footer__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+@media (min-width: 768px) {
+  .footer__nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+@media (min-width: 768px) {
+  .footer__inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+/* Адаптація для планшетів */
+@media (min-width: 601px) and (max-width: 1024px) {
+  header .container {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  header nav {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  .container {
+    width: 90%;
+  }
+  h1 {
+    font-size: 48px;
+  }
+}
+/* Кнопки */
+.btn,
+.button {
+  display: inline-block;
+  padding: 12px 24px;
+  background-color: #f0b44d;
+  color: #172b3a;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  text-align: center;
+  transition: 0.3s ease;
+}
+.btn:hover,
+.button:hover {
+  background-color: #31566d;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Картки */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  background-color: #ffffff;
+  border: 1px solid #d8e2e9;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+  transition: 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+/* Попередження */
+.warning {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #e53935;
+  border-radius: 10px;
+  background-color: #fff3f3;
+}
+.warning h2 {
+  margin-top: 0;
+}
+
+/* Таблиця */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+.table-wrapper table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+}
+.table-wrapper table th,
+.table-wrapper table td {
+  padding: 16px;
+  border: 1px solid #d8e2e9;
+  text-align: left;
+}
+.table-wrapper table th {
+  background-color: #172b3a;
+  color: #ffffff;
+}
+.table-wrapper table tr:nth-child(even) {
+  background-color: #f5f7f9;
+}
+
+/* Форма */
+.contact-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  max-width: 750px;
+  width: 100%;
+}
+.contact-form label {
+  font-weight: 600;
+  margin-bottom: -8px;
+}
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #d8e2e9;
+  border-radius: 10px;
+  font: inherit;
+  background-color: #ffffff;
+}
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  outline: 2px solid #f0b44d;
+  border-color: #f0b44d;
+}
+.contact-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+.contact-form button {
+  width: -moz-fit-content;
+  width: fit-content;
+  cursor: pointer;
+}
+
+/* Адаптація для планшетів */
+@media (min-width: 768px) {
+  .form__fields {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .nav {
+    flex-direction: row;
+  }
+}
+/* Адаптація для комп'ютерів */
+@media (min-width: 1024px) {
+  .form {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+  }
+}
+/* Шапка сайту */
+header {
+  background-color: #172b3a;
+  padding: 25px 0;
+  color: #ffffff;
+}
+header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+header .logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: #ffffff;
+}
+header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+header nav a {
+  color: #ffffff;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+header nav a:hover {
+  color: #f0b44d;
+}/*# sourceMappingURL=main.css.map */
