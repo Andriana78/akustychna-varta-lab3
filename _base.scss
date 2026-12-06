@@ -1,0 +1,73 @@
+
+@use "variables" as v;
+
+/* Скидання стандартних стилів */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Основні налаштування сторінки */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: v.$font-main;
+    color: v.$text-color;
+    background-color: v.$light-background;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Заголовки */
+h1, h2, h3, h4 {
+    line-height: 1.3;
+    color: v.$primary-color;
+}
+
+h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+h2 {
+    font-size: clamp(1.6rem, 4vw, 2rem);
+}
+
+/* Посилання */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Зображення */
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Кнопки та поля форми */
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* Контейнер */
+.container {
+    width: min(100% - 32px, v.$container-width);
+    margin-inline: auto;
+}
+
+/* Виділення тексту */
+::selection {
+    background-color: v.$accent-color;
+    color: v.$primary-color;
+}

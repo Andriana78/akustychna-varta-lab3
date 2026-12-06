@@ -1,0 +1,148 @@
+
+@use "variables" as v;
+@use "mixins" as m;
+
+/* Основний контейнер */
+.container {
+    @include m.container;
+}
+
+/* Header */
+.header__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: v.$space-md;
+    padding: v.$space-md 0;
+
+    @include m.respond-to(v.$bp-tablet) {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+
+.header__nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: v.$space-md;
+}
+
+/* Hero */
+.hero {
+    padding: 60px 0;
+
+    &__inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: v.$space-xl;
+    }
+
+    &__content {
+        width: 100%;
+    }
+
+    @include m.respond-to(v.$bp-tablet) {
+        &__inner {
+            flex-direction: row;
+            justify-content: space-between;
+        }
+
+        &__content {
+            flex: 1;
+        }
+    }
+}
+
+/* Секції */
+section {
+    padding: 50px 0;
+}
+
+/* Сітки карток */
+.monitoring__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: v.$space-md;
+
+    @include m.respond-to(v.$bp-tablet) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include m.respond-to(1200px) {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+
+.services__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: v.$space-lg;
+
+    @include m.respond-to(v.$bp-tablet) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include m.respond-to(1200px) {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Форма */
+.form__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: v.$space-md;
+
+    @include m.respond-to(v.$bp-tablet) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Footer */
+.footer__inner {
+    display: flex;
+    flex-direction: column;
+    gap: v.$space-lg;
+}
+
+.footer__nav {
+    display: flex;
+    flex-direction: column;
+    gap: v.$space-md;
+
+    @include m.respond-to(v.$bp-tablet) {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+}
+
+@include m.respond-to(v.$bp-tablet) {
+    .footer__inner {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+/* Адаптація для планшетів */
+@media (min-width: 601px) and (max-width: 1024px) {
+    header .container {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    header nav {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .container {
+        width: 90%;
+    }
+
+    h1 {
+        font-size: 48px;
+    }
+}
